@@ -1,11 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+// The blog, projects and resume that used to live on this domain moved here.
+const newSite = 'https://shoaibakthar.com';
 ---
 
-<BaseLayout title="Page not found">
-  <h1 class="text-4xl leading-[1.1] font-medium tracking-tight sm:text-5xl">This page doesn’t exist</h1>
+<BaseLayout title="This page has moved">
+  <!-- Forward old links to the same path, query and hash on the new site. -->
+  <script is:inline define:vars={{ newSite }}>
+    location.replace(newSite + location.pathname + location.search + location.hash);
+  </script>
+
+  <h1 class="text-4xl leading-[1.1] font-medium tracking-tight sm:text-5xl">This page has moved</h1>
   <p class="mt-4 max-w-[50ch] text-lg">
-    It may have moved. Go back to <a href="/" class="text-link">the homepage</a>, or look through <a href="/leetcode/" class="text-link">LeetCode</a>
-    and <a href="/courses/" class="text-link">courses</a>.
+    My blog, projects and resume now live on <a href={`${newSite}/`} class="text-link">shoaibakthar.com</a>. This site is my
+    <a href="/" class="text-link">learning log</a>.
   </p>
 </BaseLayout>
