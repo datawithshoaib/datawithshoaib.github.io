@@ -1,19 +1,29 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+// The blog, projects and resume that used to live on this domain moved here.
+const newSite = 'https://shoaibakthar.com';
 ---
 
 <BaseLayout title="404 | Page Not Found">
+  <!-- Forward old links to the same path, query and hash on the new site. -->
+  <script is:inline define:vars={{ newSite }}>
+    location.replace(newSite + location.pathname + location.search + location.hash);
+  </script>
+
   <div class="text-center py-5">
     <div class="mb-4">
-      <i class="fas fa-exclamation-triangle fa-4x text-warning"></i>
+      <i class="fas fa-route fa-4x text-primary"></i>
     </div>
-    <h1 class="display-4 fw-bold mb-3">404</h1>
-    <h3 class="mb-3 text-muted">Page Not Found</h3>
+    <h1 class="display-4 fw-bold mb-3">This page has moved</h1>
     <p class="lead text-muted mb-4">
-      Sorry, we've misplaced that URL or it's pointing to something that doesn't exist.
+      My blog, projects and resume now live on shoaibakthar.com.
     </p>
-    <a href="/" class="btn btn-primary px-4 py-2">
-      <i class="fas fa-home me-2"></i>Back to Home
+    <a href={`${newSite}/`} class="btn btn-primary px-4 py-2 m-1">
+      <i class="fas fa-arrow-right me-2"></i>Go to shoaibakthar.com
+    </a>
+    <a href="/" class="btn btn-outline-secondary px-4 py-2 m-1">
+      <i class="fas fa-chart-simple me-2"></i>Learning dashboard
     </a>
   </div>
 </BaseLayout>
