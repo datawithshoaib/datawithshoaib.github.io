@@ -1,0 +1,58 @@
+name: "Sync LeetCode"
+
+on:
+  schedule:
+    - cron: "30 1 * * *" # 07:00 in India
+  workflow_dispatch:
+  # Changes to the sync are tried against the real LeetCode API, without saving anything.
+  pull_request:
+    paths:
+      - scripts/sync-leetcode.mjs
+      - scripts/leetcode-data.mjs
+      - .github/workflows/sync-leetcode.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-leetcode-${{ github.ref }}
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run sync -- --check
+
+  sync:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write # to start the deploy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run sync
+
+      - name: Save and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/data/leetcode.json; then
+            echo "Nothing new today"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update LeetCode activity" -- src/data/leetcode.json
+          git pull --rebase
+          git push
+          # A push made with the workflow token doesn't trigger other workflows, so start the deploy here.
+          gh workflow run pages-deploy.yml --ref "$GITHUB_REF_NAME"
