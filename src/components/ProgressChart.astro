@@ -1,0 +1,237 @@
+---
+// LeetCode progress as dots, with three views. The dots move between views in the browser,
+// because the layout depends on the width of the page.
+import { leetcode, weeks, totals } from '../utils/learning';
+
+export interface Props {
+  view?: 'week' | 'difficulty' | 'topic';
+}
+const { view = 'week' } = Astro.props;
+
+const { easy, medium, hard } = leetcode.solved;
+const topics = leetcode.topics.slice(0, 14);
+const views = [
+  {
+    id: 'week',
+    label: 'By week',
+    caption: 'One dot per submission, right or wrong. Each row is a week I practiced, newest first. Weeks off aren’t shown.',
+    summary: `${totals.submissions} submissions across ${weeks.length} weeks of practice`,
+  },
+  {
+    id: 'difficulty',
+    label: 'By difficulty',
+    caption: `One dot for each of the ${totals.solved} problems I’ve solved.`,
+    summary: `${easy} easy, ${medium} medium and ${hard} hard problems solved`,
+  },
+  {
+    id: 'topic',
+    label: 'By topic',
+    caption: 'One dot per problem solved. Many problems count under more than one topic.',
+    summary: `Problems solved by topic: ${topics.map((t) => `${t.name} ${t.solved}`).join(', ')}`,
+  },
+];
+const current = views.find((v) => v.id === view)!;
+const data = { view, views, weeks, topics, solved: leetcode.solved };
+---
+
+<progress-chart class="block" data-chart={JSON.stringify(data)}>
+  <div role="group" aria-label="Group LeetCode progress" class="mb-3 flex flex-wrap gap-x-6 border-b border-line">
+    {views.map((v) => (
+      <button
+        type="button"
+        data-view={v.id}
+        aria-pressed={v.id === view ? 'true' : 'false'}
+        class="-mb-px border-b-3 border-transparent pt-1 pb-2 text-soft hover:text-ink aria-pressed:border-accent aria-pressed:font-bold aria-pressed:text-ink"
+      >
+        {v.label}
+      </button>
+    ))}
+  </div>
+  <p data-caption aria-live="polite" class="mb-5 text-soft">{current.caption}</p>
+  <svg role="img" aria-label={current.summary} class="block min-h-120 w-full overflow-visible"></svg>
+  <noscript><p>{views.map((v) => v.summary).join('. ')}.</p></noscript>
+</progress-chart>
+
+<style>
+  svg :global(circle) {
+    transition:
+      transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1),
+      opacity 0.4s,
+      fill 0.4s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg :global(circle) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  type ViewId = 'week' | 'difficulty' | 'topic';
+  interface ChartData {
+    view: ViewId;
+    views: { id: ViewId; caption: string; summary: string }[];
+    weeks: { start: string; submissions: number }[];
+    topics: { name: string; solved: number }[];
+    solved: { easy: number; medium: number; hard: number };
+  }
+  interface Dot {
+    x: number;
+    y: number;
+    r: number;
+    color: string;
+  }
+  interface Layout {
+    dots: Dot[];
+    labels: SVGElement[];
+    height: number;
+  }
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const FONT = "'Literata Variable', Georgia, serif";
+  const measure = document.createElement('canvas').getContext('2d')!;
+
+  function node(tag: string, attrs: Record<string, string | number>, text?: string) {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  const label = (text: string, x: number, y: number, size: number, attrs: Record<string, string | number> = {}) =>
+    node('text', { x, y, 'font-size': size, fill: 'var(--ink)', ...attrs }, text);
+
+  /** Place `count` dots in rows of `perRow`, starting at (left, top). Returns the height used. */
+  function block(dots: Dot[], count: number, perRow: number, pitch: number, left: number, top: number, color: string) {
+    for (let i = 0; i < count; i++) {
+      dots.push({
+        x: left + ((i % perRow) + 0.5) * pitch,
+        y: top + (Math.floor(i / perRow) + 0.5) * pitch,
+        r: pitch * 0.37,
+        color,
+      });
+    }
+    return Math.ceil(count / perRow) * pitch;
+  }
+
+  const layouts: Record<ViewId, (data: ChartData, width: number) => Layout> = {
+    week({ weeks }, width) {
+      const dots: Dot[] = [];
+      const labels: SVGElement[] = [];
+      const narrow = width < 480;
+      const left = narrow ? 46 : 66;
+      const pitch = Math.min(12, (width - left) / Math.max(...weeks.map((w) => w.submissions)));
+      const row = Math.max(6.2, Math.min(12, pitch * 1.28));
+      const r = Math.min(pitch, row) * 0.42;
+      let y = 0;
+      let yearTop = 0;
+      let year = '';
+      for (const week of weeks) {
+        if (week.start.slice(0, 4) !== year) {
+          // Leave room for the year label when a year has only a row or two.
+          if (year) y = Math.max(y, yearTop + 24) + 14;
+          yearTop = y;
+          year = week.start.slice(0, 4);
+          labels.push(label(year, 0, y + 12, narrow ? 15 : 18, { 'font-weight': 700 }));
+        }
+        for (let i = 0; i < week.submissions; i++) {
+          dots.push({ x: left + (i + 0.5) * pitch, y: y + row / 2, r, color: 'var(--accent)' });
+        }
+        const date = new Date(`${week.start}T00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', dateStyle: 'medium' });
+        const hover = node('rect', { x: left, y, width: width - left, height: row, fill: 'transparent' });
+        hover.append(node('title', {}, `Week of ${date}: ${week.submissions} ${week.submissions === 1 ? 'submission' : 'submissions'}`));
+        labels.push(hover);
+        y += row;
+      }
+      return { dots, labels, height: Math.max(y, yearTop + 24) };
+    },
+
+    difficulty({ solved }, width) {
+      const dots: Dot[] = [];
+      const labels: SVGElement[] = [];
+      const perRow = width < 480 ? 26 : width > 900 ? 64 : 36;
+      const pitch = width / perRow;
+      let y = 0;
+      for (const level of ['easy', 'medium', 'hard'] as const) {
+        labels.push(label(`${solved[level]} ${level}`, 0, y + 20, 21, { 'font-weight': 700 }));
+        y += 38;
+        y += block(dots, solved[level], perRow, pitch, 0, y, `var(--${level})`) + 26;
+      }
+      return { dots, labels, height: y - 20 };
+    },
+
+    topic({ topics }, width) {
+      const dots: Dot[] = [];
+      const labels: SVGElement[] = [];
+      const size = width < 480 ? 13 : 16;
+      measure.font = `${size}px ${FONT}`;
+      const left = Math.ceil(Math.max(...topics.map((t) => measure.measureText(t.name).width))) + 14;
+      const right = 42;
+      const perRow = width < 480 ? 20 : 50;
+      const pitch = Math.min(14, (width - left - right) / perRow);
+      let y = 0;
+      for (const { name, solved } of topics) {
+        const middle = y + pitch / 2 + size * 0.34;
+        labels.push(label(name, 0, middle, size));
+        labels.push(label(String(solved), width, middle, size, { 'text-anchor': 'end', style: 'fill: var(--soft)' }));
+        y += block(dots, solved, perRow, pitch, left, y, 'var(--accent)') + Math.max(12, 24 - pitch);
+      }
+      return { dots, labels, height: y };
+    },
+  };
+
+  class ProgressChart extends HTMLElement {
+    connectedCallback() {
+      const data: ChartData = JSON.parse(this.dataset.chart!);
+      const svg = this.querySelector('svg')!;
+      const caption = this.querySelector('[data-caption]')!;
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-view]')];
+      const dotLayer = node('g', {});
+      const labelLayer = node('g', {});
+      svg.append(dotLayer, labelLayer);
+      const circles: SVGCircleElement[] = [];
+      let view = data.view;
+
+      const draw = () => {
+        const width = svg.clientWidth;
+        if (width === 0) return;
+        const { dots, labels, height } = layouts[view](data, width);
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svg.style.height = `${height}px`;
+        svg.style.minHeight = '0';
+        labelLayer.replaceChildren(...labels);
+        while (circles.length < dots.length) {
+          const circle = node('circle', { r: 1 }) as SVGCircleElement;
+          circles.push(circle);
+          dotLayer.append(circle);
+        }
+        circles.forEach((circle, i) => {
+          const dot = dots[i];
+          circle.style.opacity = dot ? '1' : '0';
+          if (!dot) return;
+          circle.style.transform = `translate(${dot.x.toFixed(1)}px, ${dot.y.toFixed(1)}px) scale(${dot.r.toFixed(2)})`;
+          circle.style.fill = dot.color;
+        });
+      };
+
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          view = button.dataset.view as ViewId;
+          const { caption: text, summary } = data.views.find((v) => v.id === view)!;
+          caption.textContent = text;
+          svg.setAttribute('aria-label', summary);
+          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+          draw();
+        });
+      }
+      let lastWidth = 0;
+      new ResizeObserver(() => {
+        if (svg.clientWidth === lastWidth) return;
+        lastWidth = svg.clientWidth;
+        draw();
+      }).observe(svg);
+      // Topic labels are measured, so lay them out again once the font has loaded.
+      document.fonts.ready.then(draw);
+    }
+  }
+  customElements.define('progress-chart', ProgressChart);
+</script>

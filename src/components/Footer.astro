@@ -1,41 +1,13 @@
 ---
 import { siteConfig } from '../data/site';
-const year = new Date().getFullYear();
 ---
 
-<footer
-  aria-label="Site Info"
-  class="d-flex flex-column justify-content-center text-muted flex-lg-row justify-content-lg-between align-items-lg-center pb-lg-3 mt-5"
->
-  <p class="mb-0">
-    © {year}
-    <a href={siteConfig.socialLinks[0].url}>{siteConfig.author}</a>.
-    <span>All rights reserved.</span>
-  </p>
-
-  <p class="mb-0">
-    Powered by
-    <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>
-  </p>
+<footer class="frame mt-20 sm:mt-28">
+  <div class="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-line py-7 text-soft">
+    <p>© {new Date().getFullYear()} {siteConfig.author}</p>
+    <ul class="flex flex-wrap gap-x-5 gap-y-1">
+      {siteConfig.mainSiteUrl && <li><a class="hover:underline" href={siteConfig.mainSiteUrl}>Blog and projects</a></li>}
+      {siteConfig.socialLinks.map((s) => <li><a class="hover:underline" href={s.url}>{s.name}</a></li>)}
+    </ul>
+  </div>
 </footer>
-
-<aside aria-label="Scroll to Top">
-  <button id="back-to-top" type="button" class="btn btn-lg btn-box-shadow" aria-label="Back to Top">
-    <i class="fas fa-angle-up"></i>
-  </button>
-</aside>
-
-<script is:inline>
-  const backToTop = document.getElementById('back-to-top');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 200) {
-      backToTop?.classList.add('show');
-    } else {
-      backToTop?.classList.remove('show');
-    }
-  }, { passive: true });
-
-  backToTop?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-</script>

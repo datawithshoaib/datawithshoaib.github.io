@@ -8,6 +8,8 @@ on:
       - .gitignore
       - README.md
       - LICENSE
+      - GLOSSARY.md
+      - docs/**
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -42,6 +44,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Run tests
+        run: npm test
 
       - name: Build site with Astro
         run: npm run build

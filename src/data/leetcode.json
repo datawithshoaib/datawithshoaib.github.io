@@ -1,0 +1,762 @@
+{
+  "username": "datawithshoaib",
+  "solved": {
+    "easy": 184,
+    "medium": 249,
+    "hard": 48
+  },
+  "topics": [
+    {
+      "name": "Array",
+      "solved": 233
+    },
+    {
+      "name": "String",
+      "solved": 124
+    },
+    {
+      "name": "Hash Table",
+      "solved": 98
+    },
+    {
+      "name": "Sorting",
+      "solved": 73
+    },
+    {
+      "name": "Greedy",
+      "solved": 58
+    },
+    {
+      "name": "Database",
+      "solved": 56
+    },
+    {
+      "name": "Two Pointers",
+      "solved": 50
+    },
+    {
+      "name": "Math",
+      "solved": 42
+    },
+    {
+      "name": "Stack",
+      "solved": 42
+    },
+    {
+      "name": "Depth-First Search",
+      "solved": 41
+    },
+    {
+      "name": "Dynamic Programming",
+      "solved": 40
+    },
+    {
+      "name": "Bit Manipulation",
+      "solved": 34
+    },
+    {
+      "name": "Binary Search",
+      "solved": 33
+    },
+    {
+      "name": "Matrix",
+      "solved": 33
+    },
+    {
+      "name": "Simulation",
+      "solved": 31
+    },
+    {
+      "name": "Breadth-First Search",
+      "solved": 29
+    },
+    {
+      "name": "Tree",
+      "solved": 29
+    },
+    {
+      "name": "Binary Tree",
+      "solved": 26
+    },
+    {
+      "name": "Sliding Window",
+      "solved": 26
+    },
+    {
+      "name": "Linked List",
+      "solved": 23
+    },
+    {
+      "name": "Graph Theory",
+      "solved": 18
+    },
+    {
+      "name": "Backtracking",
+      "solved": 15
+    },
+    {
+      "name": "Queue",
+      "solved": 12
+    },
+    {
+      "name": "Recursion",
+      "solved": 11
+    },
+    {
+      "name": "Union-Find",
+      "solved": 11
+    },
+    {
+      "name": "Trie",
+      "solved": 9
+    },
+    {
+      "name": "Monotonic Stack",
+      "solved": 8
+    },
+    {
+      "name": "Design",
+      "solved": 7
+    },
+    {
+      "name": "Enumeration",
+      "solved": 7
+    },
+    {
+      "name": "Shortest Path",
+      "solved": 6
+    },
+    {
+      "name": "Divide and Conquer",
+      "solved": 5
+    },
+    {
+      "name": "Topological Sort",
+      "solved": 5
+    },
+    {
+      "name": "Ordered Set",
+      "solved": 4
+    },
+    {
+      "name": "Segment Tree",
+      "solved": 4
+    },
+    {
+      "name": "Monotonic Queue",
+      "solved": 3
+    },
+    {
+      "name": "Binary Indexed Tree",
+      "solved": 2
+    },
+    {
+      "name": "Brainteaser",
+      "solved": 2
+    },
+    {
+      "name": "Data Stream",
+      "solved": 2
+    },
+    {
+      "name": "Game Theory",
+      "solved": 2
+    },
+    {
+      "name": "Quickselect",
+      "solved": 2
+    },
+    {
+      "name": "Rolling Hash",
+      "solved": 2
+    },
+    {
+      "name": "Bitmask",
+      "solved": 1
+    }
+  ],
+  "days": {
+    "2022-10-23": 5,
+    "2022-10-25": 9,
+    "2023-11-26": 7,
+    "2023-12-05": 6,
+    "2023-12-10": 14,
+    "2024-01-26": 13,
+    "2024-01-27": 4,
+    "2024-01-28": 7,
+    "2024-01-29": 3,
+    "2024-01-30": 10,
+    "2024-01-31": 18,
+    "2024-02-01": 13,
+    "2024-02-02": 11,
+    "2024-02-03": 6,
+    "2024-02-04": 18,
+    "2024-02-06": 9,
+    "2024-02-07": 34,
+    "2024-02-08": 7,
+    "2024-02-09": 9,
+    "2024-02-13": 5,
+    "2024-02-14": 10,
+    "2024-02-17": 4,
+    "2024-02-19": 7,
+    "2024-02-20": 4,
+    "2024-02-25": 12,
+    "2024-02-28": 16,
+    "2024-02-29": 29,
+    "2024-03-09": 10,
+    "2024-03-10": 10,
+    "2024-03-11": 2,
+    "2024-03-12": 3,
+    "2024-03-13": 10,
+    "2024-03-14": 5,
+    "2024-03-15": 44,
+    "2024-03-16": 18,
+    "2024-03-17": 10,
+    "2024-03-18": 1,
+    "2024-03-19": 1,
+    "2024-03-20": 7,
+    "2024-03-21": 7,
+    "2024-03-22": 4,
+    "2024-03-23": 6,
+    "2024-03-24": 11,
+    "2024-03-25": 7,
+    "2024-03-26": 8,
+    "2024-03-27": 4,
+    "2024-03-28": 9,
+    "2024-03-29": 4,
+    "2024-03-30": 7,
+    "2024-03-31": 13,
+    "2024-04-01": 6,
+    "2024-04-02": 6,
+    "2024-04-03": 2,
+    "2024-04-04": 1,
+    "2024-04-05": 14,
+    "2024-04-06": 2,
+    "2024-04-07": 9,
+    "2024-04-08": 11,
+    "2024-04-09": 5,
+    "2024-04-10": 16,
+    "2024-04-11": 2,
+    "2024-04-12": 2,
+    "2024-04-13": 10,
+    "2024-04-14": 11,
+    "2024-04-15": 1,
+    "2024-04-16": 1,
+    "2024-04-17": 1,
+    "2024-04-18": 1,
+    "2024-04-19": 1,
+    "2024-04-20": 4,
+    "2024-04-21": 7,
+    "2024-04-22": 1,
+    "2024-04-23": 1,
+    "2024-04-24": 3,
+    "2024-04-25": 2,
+    "2024-04-26": 1,
+    "2024-04-27": 5,
+    "2024-04-28": 5,
+    "2024-04-29": 2,
+    "2024-04-30": 1,
+    "2024-05-01": 3,
+    "2024-05-02": 2,
+    "2024-05-03": 3,
+    "2024-05-04": 3,
+    "2024-05-05": 11,
+    "2024-05-06": 1,
+    "2024-05-07": 8,
+    "2024-05-08": 4,
+    "2024-05-09": 1,
+    "2024-05-10": 4,
+    "2024-05-11": 4,
+    "2024-05-12": 1,
+    "2024-05-13": 2,
+    "2024-05-14": 1,
+    "2024-05-15": 1,
+    "2024-05-16": 1,
+    "2024-05-17": 1,
+    "2024-05-18": 1,
+    "2024-05-19": 1,
+    "2024-05-20": 1,
+    "2024-05-21": 1,
+    "2024-05-22": 1,
+    "2024-05-23": 1,
+    "2024-05-24": 1,
+    "2024-05-25": 1,
+    "2024-05-26": 1,
+    "2024-05-27": 2,
+    "2024-05-28": 2,
+    "2024-05-29": 2,
+    "2024-05-30": 1,
+    "2024-05-31": 1,
+    "2024-06-01": 1,
+    "2024-06-02": 3,
+    "2024-06-03": 1,
+    "2024-06-04": 5,
+    "2024-06-05": 2,
+    "2024-06-06": 1,
+    "2024-06-07": 2,
+    "2024-06-08": 7,
+    "2024-06-09": 2,
+    "2024-06-10": 1,
+    "2024-06-11": 1,
+    "2024-06-12": 1,
+    "2024-06-13": 5,
+    "2024-06-14": 3,
+    "2024-06-15": 1,
+    "2024-06-16": 2,
+    "2024-06-17": 1,
+    "2024-06-18": 1,
+    "2024-06-19": 1,
+    "2024-06-20": 1,
+    "2024-06-21": 4,
+    "2024-06-22": 1,
+    "2024-06-23": 1,
+    "2024-06-24": 1,
+    "2024-06-25": 1,
+    "2024-06-26": 1,
+    "2024-06-27": 1,
+    "2024-06-28": 1,
+    "2024-06-29": 3,
+    "2024-06-30": 1,
+    "2024-07-01": 1,
+    "2024-07-02": 3,
+    "2024-07-03": 2,
+    "2024-07-04": 1,
+    "2024-07-05": 1,
+    "2024-07-06": 2,
+    "2024-07-07": 2,
+    "2024-07-08": 1,
+    "2024-07-09": 3,
+    "2024-07-10": 3,
+    "2024-07-11": 1,
+    "2024-07-12": 1,
+    "2024-07-13": 2,
+    "2024-07-14": 5,
+    "2024-07-15": 1,
+    "2024-07-16": 1,
+    "2024-07-17": 1,
+    "2024-07-18": 1,
+    "2024-07-19": 1,
+    "2024-07-20": 7,
+    "2024-07-22": 2,
+    "2024-07-23": 1,
+    "2024-07-24": 1,
+    "2024-07-25": 2,
+    "2024-07-26": 1,
+    "2024-07-29": 3,
+    "2024-07-30": 1,
+    "2024-07-31": 1,
+    "2024-08-01": 1,
+    "2024-08-02": 5,
+    "2024-08-03": 1,
+    "2024-08-04": 4,
+    "2024-08-05": 1,
+    "2024-08-06": 1,
+    "2024-08-08": 1,
+    "2024-08-09": 3,
+    "2024-08-11": 4,
+    "2024-08-12": 1,
+    "2024-08-13": 1,
+    "2024-08-14": 2,
+    "2024-08-15": 1,
+    "2024-08-16": 4,
+    "2024-08-17": 1,
+    "2024-08-18": 2,
+    "2024-08-19": 1,
+    "2024-08-20": 1,
+    "2024-08-22": 1,
+    "2024-08-23": 1,
+    "2024-08-24": 1,
+    "2024-08-25": 4,
+    "2024-08-26": 1,
+    "2024-08-27": 1,
+    "2024-08-28": 1,
+    "2024-08-29": 1,
+    "2024-08-30": 1,
+    "2024-08-31": 1,
+    "2024-09-01": 3,
+    "2024-09-02": 1,
+    "2024-09-03": 1,
+    "2024-09-04": 3,
+    "2024-09-05": 4,
+    "2024-09-06": 1,
+    "2024-09-07": 1,
+    "2024-09-08": 1,
+    "2024-09-09": 1,
+    "2024-09-10": 1,
+    "2024-09-11": 1,
+    "2024-09-12": 1,
+    "2024-09-13": 1,
+    "2024-09-14": 1,
+    "2024-09-15": 2,
+    "2024-09-16": 4,
+    "2024-09-17": 1,
+    "2024-09-18": 1,
+    "2024-09-19": 1,
+    "2024-09-20": 1,
+    "2024-09-21": 3,
+    "2024-09-22": 6,
+    "2024-09-23": 1,
+    "2024-09-24": 1,
+    "2024-09-25": 4,
+    "2024-09-26": 4,
+    "2024-09-27": 1,
+    "2024-09-28": 2,
+    "2024-09-29": 3,
+    "2024-09-30": 3,
+    "2024-10-01": 4,
+    "2024-10-02": 3,
+    "2024-10-03": 2,
+    "2024-10-04": 3,
+    "2024-10-05": 4,
+    "2024-10-06": 1,
+    "2024-10-07": 4,
+    "2024-10-08": 2,
+    "2024-10-09": 3,
+    "2024-10-10": 3,
+    "2024-10-11": 2,
+    "2024-10-12": 3,
+    "2024-10-13": 2,
+    "2024-10-14": 3,
+    "2024-10-15": 1,
+    "2024-10-16": 4,
+    "2024-10-17": 3,
+    "2024-10-18": 2,
+    "2024-10-19": 3,
+    "2024-10-20": 1,
+    "2024-10-21": 1,
+    "2024-10-23": 5,
+    "2024-10-24": 1,
+    "2024-10-25": 1,
+    "2024-10-26": 1,
+    "2024-10-27": 1,
+    "2024-10-28": 2,
+    "2024-10-29": 2,
+    "2024-10-30": 2,
+    "2024-10-31": 1,
+    "2024-11-01": 1,
+    "2024-11-02": 1,
+    "2024-11-03": 3,
+    "2024-11-04": 3,
+    "2024-11-05": 1,
+    "2024-11-06": 1,
+    "2024-11-07": 1,
+    "2024-11-08": 1,
+    "2024-11-09": 2,
+    "2024-11-10": 1,
+    "2024-11-11": 1,
+    "2024-11-12": 3,
+    "2024-11-13": 1,
+    "2024-11-14": 1,
+    "2024-11-15": 1,
+    "2024-11-16": 2,
+    "2024-11-18": 1,
+    "2024-11-19": 5,
+    "2024-12-02": 6,
+    "2024-12-15": 1,
+    "2024-12-16": 1,
+    "2024-12-17": 2,
+    "2024-12-18": 1,
+    "2025-01-01": 1,
+    "2025-01-02": 2,
+    "2025-01-03": 3,
+    "2025-01-04": 2,
+    "2025-01-05": 2,
+    "2025-01-06": 1,
+    "2025-01-07": 5,
+    "2025-01-08": 1,
+    "2025-01-09": 1,
+    "2025-01-10": 1,
+    "2025-01-11": 2,
+    "2025-01-12": 2,
+    "2025-01-13": 1,
+    "2025-01-14": 1,
+    "2025-01-15": 1,
+    "2025-01-16": 4,
+    "2025-01-17": 2,
+    "2025-01-18": 1,
+    "2025-01-19": 2,
+    "2025-01-20": 10,
+    "2025-01-22": 2,
+    "2025-01-23": 1,
+    "2025-01-24": 1,
+    "2025-01-26": 3,
+    "2025-08-23": 3,
+    "2025-08-25": 1,
+    "2026-03-16": 3,
+    "2026-03-28": 8,
+    "2026-03-29": 5,
+    "2026-04-02": 1,
+    "2026-04-05": 4,
+    "2026-04-25": 4,
+    "2026-04-26": 5,
+    "2026-07-07": 2,
+    "2026-09-25": 2,
+    "2026-09-27": 2,
+    "2026-09-28": 3,
+    "2026-09-30": 1,
+    "2026-10-01": 3,
+    "2026-10-02": 1,
+    "2026-10-03": 3,
+    "2026-10-04": 3,
+    "2026-10-05": 2,
+    "2026-10-06": 9,
+    "2026-10-07": 1,
+    "2026-10-08": 1,
+    "2026-10-09": 5,
+    "2026-10-10": 4,
+    "2026-10-11": 3,
+    "2026-10-12": 2,
+    "2026-10-13": 4,
+    "2026-10-14": 7,
+    "2026-10-15": 4,
+    "2026-10-19": 2
+  },
+  "solves": [
+    {
+      "slug": "find-target-indices-after-sorting-array",
+      "number": 2089,
+      "title": "Find Target Indices After Sorting Array",
+      "difficulty": "Easy",
+      "topics": [
+        "Array",
+        "Binary Search",
+        "Sorting"
+      ],
+      "date": "2026-10-19"
+    },
+    {
+      "slug": "subarrays-distinct-element-sum-of-squares-i",
+      "number": 2913,
+      "title": "Subarrays Distinct Element Sum of Squares I",
+      "difficulty": "Easy",
+      "topics": [
+        "Array",
+        "Hash Table",
+        "Binary Indexed Tree",
+        "Segment Tree"
+      ],
+      "date": "2026-10-15"
+    },
+    {
+      "slug": "maximize-sum-of-squares-of-digits",
+      "number": 3723,
+      "title": "Maximize Sum of Squares of Digits",
+      "difficulty": "Medium",
+      "topics": [
+        "Math",
+        "Greedy"
+      ],
+      "date": "2026-10-14"
+    },
+    {
+      "slug": "maximum-alternating-sum-of-squares",
+      "number": 3727,
+      "title": "Maximum Alternating Sum of Squares",
+      "difficulty": "Medium",
+      "topics": [
+        "Array",
+        "Greedy",
+        "Sorting"
+      ],
+      "date": "2026-10-13"
+    },
+    {
+      "slug": "apply-operations-on-array-to-maximize-sum-of-squares",
+      "number": 2897,
+      "title": "Apply Operations on Array to Maximize Sum of Squares",
+      "difficulty": "Hard",
+      "topics": [
+        "Array",
+        "Hash Table",
+        "Greedy",
+        "Bit Manipulation"
+      ],
+      "date": "2026-10-12"
+    },
+    {
+      "slug": "sum-of-squares-of-special-elements",
+      "number": 2778,
+      "title": "Sum of Squares of Special Elements",
+      "difficulty": "Easy",
+      "topics": [
+        "Array",
+        "Enumeration"
+      ],
+      "date": "2026-10-11"
+    },
+    {
+      "slug": "minimum-sum-of-squared-difference",
+      "number": 2333,
+      "title": "Minimum Sum of Squared Difference",
+      "difficulty": "Medium",
+      "topics": [
+        "Array",
+        "Binary Search",
+        "Greedy",
+        "Sorting",
+        "Heap (Priority Queue)"
+      ],
+      "date": "2026-10-10"
+    },
+    {
+      "slug": "minimum-insertions-to-balance-a-parentheses-string",
+      "number": 1541,
+      "title": "Minimum Insertions to Balance a Parentheses String",
+      "difficulty": "Medium",
+      "topics": [
+        "String",
+        "Stack",
+        "Greedy",
+        "Bracket Sequences"
+      ],
+      "date": "2026-10-09"
+    },
+    {
+      "slug": "remove-outermost-parentheses",
+      "number": 1021,
+      "title": "Remove Outermost Parentheses",
+      "difficulty": "Easy",
+      "topics": [
+        "String",
+        "Stack",
+        "Bracket Sequences"
+      ],
+      "date": "2026-10-08"
+    },
+    {
+      "slug": "remove-invalid-parentheses",
+      "number": 301,
+      "title": "Remove Invalid Parentheses",
+      "difficulty": "Hard",
+      "topics": [
+        "String",
+        "Backtracking",
+        "Breadth-First Search"
+      ],
+      "date": "2026-10-07"
+    },
+    {
+      "slug": "brace-expansion-ii",
+      "number": 1096,
+      "title": "Brace Expansion II",
+      "difficulty": "Hard",
+      "topics": [
+        "Hash Table",
+        "String",
+        "Backtracking",
+        "Stack",
+        "Breadth-First Search",
+        "Sorting"
+      ],
+      "date": "2026-10-06"
+    },
+    {
+      "slug": "minimum-add-to-make-parentheses-valid",
+      "number": 921,
+      "title": "Minimum Add to Make Parentheses Valid",
+      "difficulty": "Medium",
+      "topics": [
+        "String",
+        "Stack",
+        "Greedy",
+        "Bracket Sequences"
+      ],
+      "date": "2026-10-06"
+    },
+    {
+      "slug": "score-of-parentheses",
+      "number": 856,
+      "title": "Score of Parentheses",
+      "difficulty": "Medium",
+      "topics": [
+        "String",
+        "Stack",
+        "Bracket Sequences"
+      ],
+      "date": "2026-10-05"
+    },
+    {
+      "slug": "minimum-rotations-to-dial-a-number-i",
+      "number": 4070,
+      "title": "Minimum Rotations to Dial a Number I",
+      "difficulty": "Easy",
+      "topics": [],
+      "date": "2026-10-04"
+    },
+    {
+      "slug": "reverse-degree-of-a-string",
+      "number": 3498,
+      "title": "Reverse Degree of a String",
+      "difficulty": "Easy",
+      "topics": [
+        "String",
+        "Simulation"
+      ],
+      "date": "2026-10-04"
+    },
+    {
+      "slug": "valid-parenthesis-string",
+      "number": 678,
+      "title": "Valid Parenthesis String",
+      "difficulty": "Medium",
+      "topics": [
+        "String",
+        "Dynamic Programming",
+        "Stack",
+        "Greedy",
+        "Bracket Sequences"
+      ],
+      "date": "2026-10-04"
+    },
+    {
+      "slug": "check-if-there-is-a-valid-parentheses-string-path",
+      "number": 2267,
+      "title": "Check if There Is a Valid Parentheses String Path",
+      "difficulty": "Hard",
+      "topics": [
+        "Array",
+        "Dynamic Programming",
+        "Matrix",
+        "Bracket Sequences"
+      ],
+      "date": "2026-10-03"
+    },
+    {
+      "slug": "longest-valid-parentheses",
+      "number": 32,
+      "title": "Longest Valid Parentheses",
+      "difficulty": "Hard",
+      "topics": [
+        "String",
+        "Dynamic Programming",
+        "Stack",
+        "Bracket Sequences"
+      ],
+      "date": "2026-10-03"
+    },
+    {
+      "slug": "smallest-index-with-digit-sum-equal-to-index",
+      "number": 3550,
+      "title": "Smallest Index With Digit Sum Equal to Index",
+      "difficulty": "Easy",
+      "topics": [
+        "Array",
+        "Math"
+      ],
+      "date": "2026-10-03"
+    },
+    {
+      "slug": "generate-parentheses",
+      "number": 22,
+      "title": "Generate Parentheses",
+      "difficulty": "Medium",
+      "topics": [
+        "String",
+        "Dynamic Programming",
+        "Backtracking",
+        "Bracket Sequences"
+      ],
+      "date": "2026-10-02"
+    }
+  ]
+}

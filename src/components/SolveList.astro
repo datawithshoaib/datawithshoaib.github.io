@@ -1,0 +1,29 @@
+---
+import Difficulty from './Difficulty.astro';
+import { formatDate, type Solve } from '../utils/learning';
+
+export interface Props {
+  solves: Solve[];
+}
+const { solves } = Astro.props;
+const statusText = { solved: '', attempted: 'Not solved yet. ', revisit: 'Marked to revisit. ' };
+---
+
+<ul>
+  {solves.map((s) => (
+    <li
+      data-solve
+      data-search={`${s.number ?? ''} ${s.title}`.toLowerCase()}
+      data-difficulty={s.difficulty}
+      data-topics={JSON.stringify(s.topics)}
+      class="grid grid-cols-[1fr_auto] items-baseline gap-x-6 border-t border-line py-3"
+    >
+      <a href={s.noteUrl ?? s.url} class="font-medium text-link">{s.title}</a>
+      <Difficulty level={s.difficulty} />
+      <p class="col-span-full text-[0.9rem] text-soft">
+        {statusText[s.status]}{formatDate(s.date)}.{s.topics.length > 0 && ` ${s.topics.join(', ')}.`}
+        {s.noteUrl && <>{' '}<a href={s.noteUrl} class="text-link">Read my notes</a></>}
+      </p>
+    </li>
+  ))}
+</ul>

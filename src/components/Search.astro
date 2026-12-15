@@ -1,0 +1,107 @@
+---
+import Icon from './Icon.astro';
+---
+
+<dialog
+  id="search"
+  aria-label="Search"
+  class="mx-auto mt-[12vh] w-[min(40rem,calc(100%-2rem))] rounded-md border border-line bg-paper text-ink shadow-2xl backdrop:bg-black/50"
+>
+  <div class="flex items-center gap-3 border-b border-line px-4">
+    <Icon name="search" class="shrink-0 text-soft" />
+    <input
+      id="search-input"
+      type="search"
+      autocomplete="off"
+      aria-label="Search problems, courses and topics"
+      placeholder="Search problems, courses and topics"
+      class="min-w-0 flex-1 bg-transparent py-4 outline-none placeholder:text-soft [&::-webkit-search-cancel-button]:hidden"
+    />
+    <button type="button" id="search-close" aria-label="Close search" class="grid size-10 place-items-center"><Icon name="close" /></button>
+  </div>
+  <p id="search-status" role="status" class="px-4 py-3 text-soft empty:hidden"></p>
+  <ul id="search-results" class="max-h-[55vh] overflow-y-auto"></ul>
+</dialog>
+
+<script>
+  interface Item {
+    title: string;
+    url: string;
+    detail: string;
+    text: string;
+  }
+
+  const dialog = document.getElementById('search') as HTMLDialogElement;
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  const status = document.getElementById('search-status')!;
+  const results = document.getElementById('search-results')!;
+  let index: Promise<Item[]> | null = null;
+
+  const load = () =>
+    (index ??= fetch('/search.json').then((res) => {
+      if (!res.ok) throw new Error(String(res.status));
+      return res.json();
+    }));
+
+  function open() {
+    if (dialog.open) return;
+    dialog.showModal();
+    input.select();
+    load().catch(() => {});
+  }
+
+  async function search() {
+    const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (words.length === 0) {
+      results.replaceChildren();
+      status.textContent = '';
+      return;
+    }
+    let items: Item[];
+    try {
+      items = await load();
+    } catch {
+      index = null;
+      status.textContent = 'Search couldn’t load. Check your connection and try again.';
+      return;
+    }
+    const found = items.filter((i) => words.every((w) => i.text.includes(w))).slice(0, 15);
+    status.textContent = found.length === 0 ? 'Nothing matches that. Try a topic, such as “array”.' : '';
+    results.replaceChildren(
+      ...found.map((item) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = item.url;
+        a.className = 'block border-b border-line px-4 py-3 outline-offset-[-3px] hover:bg-accent/10 focus-visible:bg-accent/10';
+        const detail = document.createElement('span');
+        detail.className = 'block text-sm text-soft';
+        detail.textContent = item.detail;
+        a.append(item.title, detail);
+        li.append(a);
+        return li;
+      }),
+    );
+  }
+
+  document.getElementById('search-open')?.addEventListener('click', open);
+  document.getElementById('search-close')?.addEventListener('click', () => dialog.close());
+  // A click on the dialog element itself is a click on the backdrop.
+  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+  input.addEventListener('input', search);
+  dialog.addEventListener('keydown', (e) => {
+    const links = [...results.querySelectorAll('a')];
+    const at = links.indexOf(document.activeElement as HTMLAnchorElement);
+    if (e.key === 'Enter' && document.activeElement === input) links[0]?.click();
+    else if (e.key === 'ArrowDown') (links[at + 1] ?? links[0])?.focus();
+    else if (e.key === 'ArrowUp') (at > 0 ? links[at - 1] : input).focus();
+    else return;
+    e.preventDefault();
+  });
+  addEventListener('keydown', (e) => {
+    const typing = (e.target as HTMLElement).closest('input, textarea, select');
+    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) {
+      e.preventDefault();
+      open();
+    }
+  });
+</script>

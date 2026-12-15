@@ -1,0 +1,11 @@
+---
+export interface Props {
+  level: 'Easy' | 'Medium' | 'Hard';
+}
+const { level } = Astro.props;
+const dot = { Easy: 'bg-easy', Medium: 'bg-medium', Hard: 'bg-hard' }[level];
+---
+
+<span class="inline-flex items-center gap-2 whitespace-nowrap">
+  <span class:list={['size-2.5 rounded-full', dot]}></span>{level}
+</span>

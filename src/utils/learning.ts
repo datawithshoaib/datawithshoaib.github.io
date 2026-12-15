@@ -1,4 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import data from '../data/leetcode.json';
+import { activeWeeks, bestStreak, slugFromUrl } from './progress';
 
 export type Problem = CollectionEntry<'leetcode'>;
 export type Course = CollectionEntry<'courses'>;
@@ -35,10 +37,10 @@ export async function getJournal() {
 }
 
 export const courseStatuses = [
-  { value: 'in-progress', label: 'In progress', icon: 'fas fa-person-running' },
-  { value: 'planned', label: 'Planned', icon: 'far fa-calendar' },
-  { value: 'completed', label: 'Completed', icon: 'fas fa-circle-check' },
-  { value: 'dropped', label: 'Dropped', icon: 'fas fa-ban' },
+  { value: 'in-progress', label: 'In progress' },
+  { value: 'completed', label: 'Finished' },
+  { value: 'planned', label: 'Planned' },
+  { value: 'dropped', label: 'Stopped' },
 ] as const;
 
 export async function getCourses() {
@@ -62,35 +64,69 @@ export function excerpt(body: string | undefined, max = 180) {
   return text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, '')}…` : text;
 }
 
-export interface Activity {
-  date: Date;
-  type: 'leetcode' | 'course' | 'journal';
-  title: string;
-  url: string;
-  detail: string;
+type Difficulty = (typeof difficulties)[number];
+
+/** LeetCode activity imported by scripts/sync-leetcode.mjs. */
+export const leetcode = data;
+export const weeks = activeWeeks(leetcode.days);
+export const totals = {
+  solved: leetcode.solved.easy + leetcode.solved.medium + leetcode.solved.hard,
+  submissions: Object.values(leetcode.days).reduce((sum, n) => sum + n, 0),
+};
+
+/** Active days count LeetCode submissions and anything written by hand. */
+export async function getPractice() {
+  const [notes, courses, journal] = await Promise.all([getProblems(), getCourses(), getJournal()]);
+  const written = [
+    ...notes.map((p) => p.data.date),
+    ...courses.flatMap((c) => [c.data.started, c.data.completed]),
+    ...journal.map((j) => j.data.date),
+  ].filter((d) => d != null);
+  const days = new Set([...Object.keys(leetcode.days), ...written.map(dayKey)]);
+  return { activeDays: days.size, streak: bestStreak(days) };
 }
 
-export async function getActivity(): Promise<Activity[]> {
-  const [problems, courses, journal] = await Promise.all([getProblems(), getCourses(), getJournal()]);
-  const items: Activity[] = [
-    ...problems.map((p) => ({
-      date: p.data.date,
-      type: 'leetcode' as const,
-      title: p.data.number ? `${p.data.number}. ${p.data.title}` : p.data.title,
-      url: problemUrl(p),
-      detail: `${p.data.status === 'solved' ? 'Solved' : p.data.status === 'revisit' ? 'Marked to revisit' : 'Attempted'} · ${p.data.difficulty}`,
-    })),
-    ...courses.flatMap((c) => [
-      ...(c.data.started ? [{ date: c.data.started, type: 'course' as const, title: c.data.title, url: courseUrl(c), detail: 'Started course' }] : []),
-      ...(c.data.completed ? [{ date: c.data.completed, type: 'course' as const, title: c.data.title, url: courseUrl(c), detail: 'Completed course' }] : []),
-    ]),
-    ...journal.map((j) => ({
-      date: j.data.date,
-      type: 'journal' as const,
-      title: j.data.title,
-      url: journalUrl(j),
-      detail: j.data.hours ? `Journal · ${j.data.hours}h` : 'Journal',
-    })),
-  ];
-  return items.sort((a, b) => byDateDesc(a.date, b.date));
+export interface Solve {
+  number: number | null;
+  title: string;
+  url: string;
+  difficulty: Difficulty;
+  topics: string[];
+  date: Date;
+  status: Problem['data']['status'];
+  noteUrl: string | null;
+}
+
+/** Imported solves joined with handwritten notes on the same problem, newest first. */
+export async function getSolves(): Promise<Solve[]> {
+  const notes = await getProblems();
+  const unmatched = new Set(notes);
+  const imported = leetcode.solves.map((s): Solve => {
+    const note = notes.find((n) => slugFromUrl(n.data.url) === s.slug || (n.data.number != null && n.data.number === s.number));
+    if (note) unmatched.delete(note);
+    return {
+      number: s.number,
+      title: s.title,
+      url: `https://leetcode.com/problems/${s.slug}/`,
+      difficulty: s.difficulty as Difficulty,
+      topics: s.topics,
+      date: new Date(s.date),
+      status: note?.data.status ?? 'solved',
+      noteUrl: note ? problemUrl(note) : null,
+    };
+  });
+  // Problems older than the import, or not solved yet, only exist as notes.
+  const written = [...unmatched].map(
+    (n): Solve => ({
+      number: n.data.number ?? null,
+      title: n.data.title,
+      url: n.data.url ?? problemUrl(n),
+      difficulty: n.data.difficulty,
+      topics: n.data.topics,
+      date: n.data.date,
+      status: n.data.status,
+      noteUrl: problemUrl(n),
+    }),
+  );
+  return [...imported, ...written].sort((a, b) => byDateDesc(a.date, b.date));
 }

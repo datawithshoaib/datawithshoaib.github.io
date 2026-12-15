@@ -29,19 +29,27 @@ let file;
 let content;
 
 if (type === 'leetcode') {
-  // Accept "1. Two Sum", "1 Two Sum" or just "Two Sum".
-  const match = input.match(/^(\d+)[.)\s-]*\s*(.+)$/);
-  const number = match ? Number(match[1]) : null;
-  const title = match ? match[2].trim() : input;
+  // Accept "1. Two Sum", "1 Two Sum", "Two Sum" or just "1" for a recently solved problem.
+  const match = input.match(/^(\d+)(?:[.)\s-]+(.+))?$/);
+  let number = match ? Number(match[1]) : null;
+  let title = match ? match[2]?.trim() : input;
+  // Fill in what the LeetCode sync already knows about a recent solve.
+  const { solves } = JSON.parse(fs.readFileSync('src/data/leetcode.json', 'utf8'));
+  const solve = solves.find((s) => (number ? s.number === number : s.title.toLowerCase() === title.toLowerCase()));
+  if (solve) ({ number, title } = solve);
+  if (!title) {
+    console.error(`Problem ${number} isn't in the recent solves, so add its title: npm run new leetcode "${number}. Title"`);
+    process.exit(1);
+  }
   dir = 'src/content/leetcode';
   file = `${number ? `${String(number).padStart(4, '0')}-` : ''}${slugify(title)}.md`;
   content = `---
 title: ${yamlString(title)}
 number: ${number ?? ''}
-url: https://leetcode.com/problems/${slugify(title)}/
-difficulty: Medium # Easy | Medium | Hard
-topics: [Array]
-date: ${today}
+url: https://leetcode.com/problems/${solve?.slug ?? slugify(title)}/
+difficulty: ${solve?.difficulty ?? 'Medium'} # Easy | Medium | Hard
+topics: [${(solve?.topics ?? ['Array']).join(', ')}]
+date: ${solve?.date ?? today}
 status: solved # solved | attempted | revisit
 language: Python
 time: O(n)
@@ -84,6 +92,11 @@ progress: 0 # percent
 certificate:
 description: One line on what the course covers.
 tags: [AI Engineering]
+# Optional. Each takeaway shows on the course page once you write it.
+# lessons:
+#   - title: Lesson name
+#     url: https://example.com/lesson
+#     takeaway: One line in your own words.
 ---
 
 ## Why I'm taking this

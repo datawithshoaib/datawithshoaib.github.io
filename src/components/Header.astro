@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { siteConfig } from '../data/site';
+import { getJournal } from '../utils/learning';
+
+const links = [
+  { title: 'LeetCode', url: '/leetcode/' },
+  { title: 'Courses', url: '/courses/' },
+  // The journal joins the menu once it has an entry.
+  ...((await getJournal()).length > 0 ? [{ title: 'Journal', url: '/journal/' }] : []),
+];
+const path = Astro.url.pathname;
+const iconButton = 'grid size-10 place-items-center';
+---
+
+<header class="frame flex flex-wrap items-center gap-x-3 gap-y-1 pt-5 sm:gap-x-6">
+  <a href="/" class="mr-auto font-bold whitespace-nowrap">{siteConfig.title}</a>
+  <nav aria-label="Main" class="flex gap-x-3 sm:gap-x-6">
+    {links.map((l) => (
+      <a
+        href={l.url}
+        aria-current={path.startsWith(l.url) ? 'page' : undefined}
+        class="py-1 underline-offset-[0.35em] decoration-accent decoration-2 hover:underline aria-[current=page]:underline"
+      >
+        {l.title}
+      </a>
+    ))}
+  </nav>
+  <div class="-mr-2 flex">
+    <button type="button" id="search-open" aria-label="Search" class={iconButton}><Icon name="search" /></button>
+    <button type="button" id="theme-toggle" aria-label="Switch between light and dark mode" class={iconButton}>
+      <Icon name="moon" class="dark:hidden" />
+      <Icon name="sun" class="hidden dark:block" />
+    </button>
+  </div>
+</header>
+
+<script>
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const mode = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.mode = mode;
+    localStorage.setItem('theme-mode', mode);
+  });
+</script>

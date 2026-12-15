@@ -1,0 +1,12 @@
+{
+  "name": "Shoaib Akthar's learning log",
+  "short_name": "Learning log",
+  "icons": [
+    { "src": "/assets/img/favicons/web-app-manifest-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/favicons/web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f3f6fb",
+  "theme_color": "#f3f6fb"
+}
