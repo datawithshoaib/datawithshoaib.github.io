@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/literata/opsz.css';
+@import '@fontsource-variable/literata/opsz-italic.css';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+
+@theme inline {
+  --font-serif: 'Literata Variable', Georgia, serif;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-easy: var(--easy);
+  --color-medium: var(--medium);
+  --color-hard: var(--hard);
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f3f6fb;
+  --ink: #231a3a;
+  --soft: #655d80;
+  --line: #d3d6e6;
+  --accent: #5b3fd0;
+  /* Easy, medium and hard use the usual green, orange and red. The accent stays clear of all three. */
+  --easy: #1a9d5a;
+  --medium: #f08a0c;
+  --hard: #dc2f3c;
+}
+
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --paper: #231a3a;
+  --ink: #f1edfa;
+  --soft: #b9afd3;
+  --line: #42365f;
+  --accent: #ab97ff;
+  --easy: #4fd08c;
+  --medium: #ffab45;
+  --hard: #ff6b72;
+}
+
+@utility frame {
+  @apply mx-auto w-full max-w-[82.5rem] px-5 sm:px-8 lg:px-14;
+}
+
+@utility text-link {
+  @apply underline decoration-1 underline-offset-[0.2em] hover:decoration-2;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-serif text-[1.0625rem] leading-relaxed text-ink;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-accent;
+  }
+}
+
+/* Rendered Markdown, whose markup we don't control. */
+@layer components {
+  .notes {
+    @apply prose max-w-[70ch] prose-headings:tracking-tight prose-code:before:content-none prose-code:after:content-none;
+    --tw-prose-body: var(--ink);
+    --tw-prose-headings: var(--ink);
+    --tw-prose-lead: var(--soft);
+    --tw-prose-links: var(--ink);
+    --tw-prose-bold: var(--ink);
+    --tw-prose-counters: var(--soft);
+    --tw-prose-bullets: var(--soft);
+    --tw-prose-hr: var(--line);
+    --tw-prose-quotes: var(--ink);
+    --tw-prose-quote-borders: var(--accent);
+    --tw-prose-captions: var(--soft);
+    --tw-prose-code: var(--ink);
+    --tw-prose-th-borders: var(--line);
+    --tw-prose-td-borders: var(--line);
+    font-size: 1.0625rem;
+  }
+  .notes pre.astro-code {
+    @apply rounded-md border border-line;
+  }
+  [data-mode='dark'] .notes pre.astro-code,
+  [data-mode='dark'] .notes pre.astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}

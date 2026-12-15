@@ -43,6 +43,12 @@ const courses = defineCollection({
     certificate: z.string().url().optional().nullable(),
     description: z.string().optional().nullable(),
     tags: list,
+    // The course's videos or modules. A takeaway shows on the course page once it's written.
+    lessons: z
+      .array(z.object({ title: z.string(), url: z.string().url().optional().nullable(), takeaway: z.string().optional().nullable() }))
+      .optional()
+      .nullable()
+      .transform((l) => l ?? []),
   }),
 });
 
