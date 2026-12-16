@@ -2,13 +2,13 @@
   "username": "datawithshoaib",
   "solved": {
     "easy": 184,
-    "medium": 249,
+    "medium": 250,
     "hard": 48
   },
   "topics": [
     {
       "name": "Array",
-      "solved": 233
+      "solved": 234
     },
     {
       "name": "String",
@@ -48,7 +48,7 @@
     },
     {
       "name": "Dynamic Programming",
-      "solved": 40
+      "solved": 41
     },
     {
       "name": "Bit Manipulation",
@@ -509,9 +509,21 @@
     "2026-10-13": 4,
     "2026-10-14": 7,
     "2026-10-15": 4,
-    "2026-10-19": 2
+    "2026-10-19": 2,
+    "2026-12-16": 1
   },
   "solves": [
+    {
+      "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+      "number": 3738,
+      "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
+      "difficulty": "Medium",
+      "topics": [
+        "Array",
+        "Dynamic Programming"
+      ],
+      "date": "2026-12-16"
+    },
     {
       "slug": "find-target-indices-after-sorting-array",
       "number": 2089,
